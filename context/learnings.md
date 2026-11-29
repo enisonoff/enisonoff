@@ -159,3 +159,16 @@ Elena's style + media references for the outage video.
 - **One practical gag:** a fireball in her hand on "a fireball".
 - **To borrow:** fan the evidence around her head (not a black card); pop logos in a row one at a time; quotes as notification banners or message bubbles (real quotes only, generic UI, no fake company app screens).
 - **Skip:** the keyword CTA (she doesn't want CTAs) and the split captions (her captions are the Classic bounce).
+
+## @tonyvanderhoef: "The news isn't informing you anymore" (sponsored, Ground News), Nov 2026
+99 s, about 30 cuts (one every ~3 s). 10.6k views, 1,742 likes. That's a high like rate for the views.
+- **Captions:** a condensed serif (looks like Instrument Serif), lowercase, white, no box, tight tracking, 2-3 words. They sit at chest height and go BEHIND the mic and his hands (cutout depth), so the text feels part of the room.
+- **Look:** dark, warm, low-key light, a shallow-focus bookshelf behind him, a big Shure mic in frame as a prop. It reads like a serious desk/studio.
+- **B-roll:** black-and-white archival metaphors, each on screen ~1-2 s: puppet-strings hand, 1970s news anchors, a newspaper collage, the 1950s 3D-glasses audience.
+- **Proof shots:** the app's screens in an iPhone mockup on light gray with a soft floor shadow, scrolling. Clean, and it breaks up the dark talking head.
+- **To borrow:**
+  - serif captions behind her hands or mic, as a test;
+  - archival B&W metaphors from public-domain sources (Library of Congress, Prelinger / archive.org, NARA);
+  - a phone mockup for screen recordings of sources (the Anthropic / OpenAI pages);
+  - a darker, warmer set as a filming note.
+- **Skip:** the sponsor segment structure.
