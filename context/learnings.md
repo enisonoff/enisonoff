@@ -172,3 +172,11 @@ Elena's style + media references for the outage video.
   - a phone mockup for screen recordings of sources (the Anthropic / OpenAI pages);
   - a darker, warmer set as a filming note.
 - **Skip:** the sponsor segment structure.
+
+## @evainthenews: "5 politics stories I'm watching at the end of 2026", Nov 2026
+7.8 s and no voice: one handheld shot of her standing, then walking, in front of the Capitol, with a 5-item numbered list burned in at the top. 14.1k views, 836 likes. Caption: "Which's at the top of your list?"
+- **Why it works:**
+  - The list takes longer to read than the video lasts, so people rewatch and loop it, and save it.
+  - The location does the credibility: no talking needed.
+  - The caption question pulls comments without an on-screen CTA.
+- **Elena's version:** "5 tech stories I'm watching at the end of 2026", filmed in front of a recognizable tech place. The list is phrased as open questions (dated where possible). A low-effort post between big explainers.
