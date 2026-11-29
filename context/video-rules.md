@@ -82,3 +82,4 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Comparisons: state the small unit big ("1 satellite = 1 rack"), then shrink it up and land the big unit underneath ("1 data center / = 2,000 racks") so the contrast is the motion.
 - Timelines can travel: the current date sits in the middle; on each new date the line draws right and everything glides left; past dates dim; stars drift slower (parallax).
 - Overlays behind her (night sky etc.): let the overlay reach ~10 px inside her cutout edge (mask eroded with MinFilter 21 + blur 6), so the bright wall rim around her hair gets covered too. Pasting her back over the overlay leaves a white outline (SpaceX video).
+- Instagram safe zone: nothing in the top ~220 px (of 1920) or under the bottom UI. When her head is too close to the top for words behind it, put them in front on her chest instead (SpaceX "launched: 0").
