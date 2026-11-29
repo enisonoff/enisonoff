@@ -73,3 +73,8 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - End beat stays on her face with the final words behind her, not on a black card.
 - When her own captions are already burned in, keep the pass light (graphics above her head or in a split, never over her captions) and switch the accent color from red to her caption yellow (251,252,18) so it matches (SpaceX data centers video, Nov 2026).
 - Burned-in hook text: two lines max.
+- Keep ~110 px of space between text and the frame edges (text max ~860 px wide).
+- Split-screen panels show one idea at a time: replace, don't stack (1 satellite = 1 rack, then 2,000 satellites = 1 data center).
+- Timelines run horizontal, in the Jensen style: dotted spine, a node per date that lights up as she says it, year above, value below.
+- A full night sky behind her looked strange. Any background swap is a subtle see-through layer (~40%) over her room, never a full replacement.
+- When the topic suits it (space), panel backgrounds are dark navy night sky with very faint stars instead of black grain.
