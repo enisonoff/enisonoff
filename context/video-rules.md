@@ -47,7 +47,7 @@ Add to this file whenever she gives a note that applies beyond one video.
 - Grade her footage: darken/desaturate the wall, warm skin, contrast, vignette, grain. Black grain cards for thesis lines and lists.
 
 ## Title cards (older)
-- Default: zauey style. Big lowercase white sans (Inter 800), 2 lines, small "(in 3 minutes)" under it, low on her chest, no box. She didn't like the neon panel or the copper torn-paper version.
+- Default: zauey style. Big lowercase white sans (Inter 800), 2 lines, small "(in 3 minutes)" under it, low on her chest, no box. She didn't like the neon panel or the copper torn-paper version. It is burned in from the very first frame and stays on through the whole opening (~4 s), across her shot and any B-roll, with no animation (like zauey's "why is the internet breaking?"). Lowercase except numbers like 1M; fits inside the side margins.
 
 ## Brand
 - Her logo blue is #1803BB (deep royal blue, white "on/offline" type). Use it for title cards and headline accents so videos read as hers in the grid.
