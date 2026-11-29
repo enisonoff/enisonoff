@@ -78,6 +78,6 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Timelines run horizontal, in the Jensen style: dotted spine, a node per date that lights up as she says it, year above, value below.
 - A full night sky behind her looked strange. Any background swap is a subtle see-through layer (~40%) over her room, never a full replacement.
 - When the topic suits it (space), panel backgrounds are dark navy night sky with very faint stars instead of black grain.
-- Accent color: white, with hierarchy from size and weight. She found yellow numbers cheesy, and her references (zauey, Interval, Erin Meryl, Bloomberg) are almost all white. Color only as a rare single word.
+- Accent color: white, with hierarchy from size and weight. She found yellow numbers cheesy, and her references (zauey, Interval, Erin Meryl, Bloomberg) are almost all white. Color only as a rare single word. Approved fix (SpaceX video): mostly white, ONE key number/word per moment in a soft accent (ice blue 150,190,255 for space topics), and small lines in Instrument Serif italic for type contrast. She also liked the idea of her brand blue #1803BB as a box behind white text as a brand option.
 - Comparisons: state the small unit big ("1 satellite = 1 rack"), then shrink it up and land the big unit underneath ("1 data center / = 2,000 racks") so the contrast is the motion.
 - Timelines can travel: the current date sits in the middle; on each new date the line draws right and everything glides left; past dates dim; stars drift slower (parallax).
