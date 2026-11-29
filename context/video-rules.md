@@ -83,3 +83,8 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Timelines can travel: the current date sits in the middle; on each new date the line draws right and everything glides left; past dates dim; stars drift slower (parallax).
 - Overlays behind her (night sky etc.): let the overlay reach ~10 px inside her cutout edge (mask eroded with MinFilter 21 + blur 6), so the bright wall rim around her hair gets covered too. Pasting her back over the overlay leaves a white outline (SpaceX video).
 - Instagram safe zone: nothing in the top ~220 px (of 1920) or under the bottom UI. When her head is too close to the top for words behind it, put them in front on her chest instead (SpaceX "launched: 0").
+- Split screens: her footage fills the full width of the bottom half. No side padding, no divider line.
+- When a B-roll photo cuts in during a split, drop the panel and slide the panel text down over the full-screen photo.
+- Drawn diagrams should move all the time: drift and bob, travelling data pulses, flicker and glints. Static diagrams read as clip art.
+- Overlays stay off furniture that flickers in and out of her cutout (the couch): limit the overlay to the wall above her shoulders.
+- Never show a made-up number, even mid-animation. Spinning digits are smeared so they can't be read, then land on "???".
