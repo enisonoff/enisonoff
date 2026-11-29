@@ -71,3 +71,5 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Numbers that change should move: 948 rolls down to 61 and turns red, rather than two static labels.
 - Explanations need a literal visual of the analogy (a list of broken locks with a PUBLIC stamp beat a dark hallway, which she found confusing).
 - End beat stays on her face with the final words behind her, not on a black card.
+- When her own captions are already burned in, keep the pass light (graphics above her head or in a split, never over her captions) and switch the accent color from red to her caption yellow (251,252,18) so it matches (SpaceX data centers video, Nov 2026).
+- Burned-in hook text: two lines max.
