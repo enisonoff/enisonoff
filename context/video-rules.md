@@ -97,3 +97,4 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Graphics only show what she says (plus a short accuracy flag like "not yet verified"). Extra detail she never mentions on camera (Valiant, "credited to Claude", "same day") confuses viewers (P = NP, Nov 30).
 - Variety: alternate photo stills, notebook handwriting, line diagrams, data bars, icon rows and splits so no two graphics in a row look alike. Numbers become pictures where possible (91 as a 7×13 dot grid that scatters "backwards", 47 years as tally marks, universe vs key as bars).
 - Tally marks for "47 years" confused her. For a duration, use a big counter rolling up to the number with the unit beside it.
+- No invert flash on graphic entries: on light paper it shows as 2–3 black frames that look like a glitch ("extra frame"). Whip blur only. In splits, frame her with the face centered in the bottom half (crop y 390–1350 on this footage); captions below her chin.
