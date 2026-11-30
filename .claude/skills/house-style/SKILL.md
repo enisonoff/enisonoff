@@ -46,6 +46,9 @@ Notes changes that alter the cut (removed words, tighter pacing) after beats are
   - Chest height on her footage; straddling the divider on split screens.
 - **Pacing:** pauses at cuts 0.08 s. Push-ins of 1.15x / 1.3x on emphasis lines only, ending exactly on a cut.
 
+## Opening (always)
+- Full screen on her from the first frame, never a split. A provocative burned-in title (the video's title, 2 lines max) sits on the opening through the hook. Graphics start after the hook.
+
 ## Beat vocabulary (in beats.py; times are cut seconds)
 | Call | What it makes | Used for |
 |---|---|---|

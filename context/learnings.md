@@ -212,3 +212,9 @@ She called it polished. Why it reads expensive:
 - **Transitions:** whip blur, and full-screen cuts to the paper illustration world, then back to her.
 - **Rhythm:** about 15 cuts in 79 s; text one phrase at a time, synced to the voice.
 - **For Elena:** the P = NP beats as risograph two-tone illustrations (jigsaw, keys in a house, padlocks, 7×13) on paper with red tags; her shot as a pinned photo card on intro and outro.
+
+## Post-mortem: P = NP video (Nov 30, 2026): performed well
+- Her read: it felt **evergreen**. People care about it and are already talking about it (is AI breaking encryption / my bank account), unlike pure news-of-the-day.
+- What carried it: a personal-stakes hook ("your bank account is protected by math that AI may have just broken"), one clear explainer spine (check vs find → jigsaw, keys, 7×13), and a timely hook into an evergreen question.
+- Repeat: pick topics that are evergreen questions with a fresh news peg; open with stakes for the viewer's own life.
+- Change next time: open full screen with a provocative burned-in title, never on a split.

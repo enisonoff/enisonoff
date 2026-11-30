@@ -100,3 +100,7 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - No invert flash on graphic entries: on light paper it shows as 2–3 black frames that look like a glitch ("extra frame"). Whip blur only. In splits, frame her with the face centered in the bottom half (crop y 390–1350 on this footage); captions below her chin.
 - No stray frames of her between back-to-back graphics: if one graphic ends less than 0.6 s before the next, hold it until the next starts (_close_gaps in the P = NP render).
 - Final word protection: when the cut ends on her last line, keep the tail long enough for trailing sibilants (the "st" in "at least" sits below -42 dB). Check the high-frequency energy at the very end before rendering.
+
+## Openings (her rule, Nov 30, after the P = NP video did well)
+- Never open on a split screen. The first frame is always her, full screen.
+- Burned-in provocative title on the opening, Zauey-style, acting as the video's title: on screen from frame 1 through the hook (~3-4 s), two lines max, inside the side margins and Instagram's safe zone, no animation. Graphics and splits only come after the hook.
