@@ -99,3 +99,4 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Tally marks for "47 years" confused her. For a duration, use a big counter rolling up to the number with the unit beside it.
 - No invert flash on graphic entries: on light paper it shows as 2–3 black frames that look like a glitch ("extra frame"). Whip blur only. In splits, frame her with the face centered in the bottom half (crop y 390–1350 on this footage); captions below her chin.
 - No stray frames of her between back-to-back graphics: if one graphic ends less than 0.6 s before the next, hold it until the next starts (_close_gaps in the P = NP render).
+- Final word protection: when the cut ends on her last line, keep the tail long enough for trailing sibilants (the "st" in "at least" sits below -42 dB). Check the high-frequency energy at the very end before rendering.
