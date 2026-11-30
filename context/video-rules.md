@@ -98,3 +98,4 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Variety: alternate photo stills, notebook handwriting, line diagrams, data bars, icon rows and splits so no two graphics in a row look alike. Numbers become pictures where possible (91 as a 7×13 dot grid that scatters "backwards", 47 years as tally marks, universe vs key as bars).
 - Tally marks for "47 years" confused her. For a duration, use a big counter rolling up to the number with the unit beside it.
 - No invert flash on graphic entries: on light paper it shows as 2–3 black frames that look like a glitch ("extra frame"). Whip blur only. In splits, frame her with the face centered in the bottom half (crop y 390–1350 on this footage); captions below her chin.
+- No stray frames of her between back-to-back graphics: if one graphic ends less than 0.6 s before the next, hold it until the next starts (_close_gaps in the P = NP render).
