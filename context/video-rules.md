@@ -88,3 +88,4 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Drawn diagrams should move all the time: drift and bob, travelling data pulses, flicker and glints. Static diagrams read as clip art.
 - Overlays stay off furniture that flickers in and out of her cutout (the couch): limit the overlay to the wall above her shoulders.
 - Never show a made-up number, even mid-animation. Spinning digits are smeared so they can't be read, then land on "???".
+- Explainer look she is exploring (P = NP, Nov 30, after @kaye.creatives): full-screen cuts into a "paper world" (off-white paper with grain, near-black ink, one brick red), flat two-tone drawings with riso speckle, small red label tags, condensed lowercase type left-aligned, captions in ink on paper. She is shown as a pinned photo card on intro/outro. Whip-blur in/out.
