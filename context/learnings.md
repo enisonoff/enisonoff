@@ -189,3 +189,15 @@ She called it polished. Why it reads expensive:
 - **Real UI as proof:** a cream dashboard card with a soft shadow; a clean table; a numbered list with red numerals.
 - **One hand-drawn touch** (circled steps and arrows) to keep it human.
 - **Caveat for Elena:** she has said no all caps for emphasis words in her videos. Use the weight and width in lowercase, or keep caps for carousel headlines only (ask).
+
+## @kaye.creatives: "I made commercials for Apple, Red Bull, Oakley…" (AI ad workflow), Nov 2026
+52 s, 32k views, 3.8k likes (12% like rate, very high). Keyword-comment CTA.
+- **Captions:** two-tier. A small white condensed lead-in, then one huge neon-yellow italic condensed word ("i built", "every", "product sheets", "change", "you"). Words sometimes go behind her head (cutout).
+- **Look:** her room is styled like a set: warm lamps, a bookshelf, her laptop in frame. Cinematic grade with warm practicals.
+- **B-roll:** her own work. Collaged product shots and stills fly in as tilted cards with a drop shadow over a green-grid "desk" with a window-light shadow pattern. Tool screens (Claude, Seedance) are real recordings.
+- **Motion:** pixel-mosaic transitions and glitch reveals between sections; a huge number ("$452,294") slammed over B-roll; a comment-UI mock for the CTA.
+- **For Elena:**
+  - Two-tier caption emphasis (one giant word per phrase) as the caption system, not separate graphics.
+  - Sources as tilted photo/card collages on a textured surface.
+  - One cost or number slammed full-frame.
+  - Skip the neon yellow (she found yellow cheesy); use the size and italic-condensed contrast instead.
