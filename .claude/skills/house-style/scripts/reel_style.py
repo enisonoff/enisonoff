@@ -303,7 +303,7 @@ def compose(frame, fi, t, tn=None):
                 bgi = broll_frame(sc[4][0], t, sc[0], sc[1], 960); bgi = Image.blend(bgi, Image.new('RGBA', bgi.size, (0, 0, 0, 255)), 0.6); im.alpha_composite(bgi, (0, 0))
             for it in sc[3]: it.draw(im, t)
             im = im.crop((0, 0, W, 960)); full = Image.new('RGBA', (W, H), INK + (255,)); full.alpha_composite(im, (0, 0))
-            full.alpha_composite(g.crop((0, 300, W, 1260)), (0, 960)); ImageDraw.Draw(full).line([(0, 960), (W, 960)], fill=RED, width=4)
+            full.alpha_composite(g.crop((0, 300, W, 1260)), (0, 960))   # no divider line (her note, Nov 29)
             subtitle(full, tn, 880); im = full
         else:
             subtitle(g, tn, 1380); im = g

@@ -56,7 +56,7 @@ Notes changes that alter the cut (removed words, tighter pacing) after beats are
 | `over(a, b, [Clip(...)])` | clippings over her chest, face stays on | official quotes and headlines mid-explanation |
 | `broll(a, b, '04', [Item(...)])` | B&W still from broll/04.png, slow 8% push-in, words on the picture | a line with a picture: put its words on the picture |
 | `broll(a, b, fn)` | a drawn scene, `fn(t, a, b, h)` returns the frame (e.g. `sign.fence_scene`) | gags like the WARNING / BEWARE OF AI MODEL sign |
-| `split(a, b, items, bg='11', panel=fn)` | graphic on top, her below, red divider | explanations; the top shows the analogy literally (the broken-locks list + PUBLIC stamp) |
+| `split(a, b, items, bg='11', panel=fn)` | graphic on top, her below (no divider line since Nov 29) | explanations; the top shows the analogy literally (the broken-locks list + PUBLIC stamp) |
 | `Counter(t0, 948, t1, 61, ANTON(400), y)` | number snaps on, then rolls down and turns red | any number that changes |
 | `Flag(t, 'us'/'cn', x, y)` in a behind scene | waving flags on either side of her head, tucked behind her hair | countries |
 
@@ -70,6 +70,10 @@ Notes changes that alter the cut (removed words, tighter pacing) after beats are
 - Ending on a black card. End on her face.
 - Any CTA ("comment TOWN").
 - Unsourced quotes. If there is no published quote with her word ("flicker"), use the closest sourced headline and say so.
+
+## Framing notes
+- If her head sits near the top of frame, big words can't go behind it inside Instagram's safe zone (top ~220 px). Put them on her chest, in front, above the captions (`chest()` helper in the P = NP beats, Nov 30).
+- Keep split-panel content between y 220 and ~760 so it clears the top bar and the captions at the divider.
 
 ## Gotchas
 - Two renders writing one file corrupted a whole render. Kill queued jobs by ID and check `pgrep` first.
