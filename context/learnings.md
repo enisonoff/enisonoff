@@ -180,3 +180,12 @@ Elena's style + media references for the outage video.
   - The location does the credibility: no talking needed.
   - The caption question pulls comments without an on-screen CTA.
 - **Elena's version:** "5 tech stories I'm watching at the end of 2026", filmed in front of a recognizable tech place. The list is phrased as open questions (dated where possible). A low-effort post between big explainers.
+
+## @itsmariahbrunner: "here's how I never run out of content ideas" carousel (sponsored, Avori), Nov 2026
+She called it polished. Why it reads expensive:
+- **One system on every slide:** pale cool gray background (237,241,242), one red, near-black text, a small logo plus page number in the footer.
+- **Two typefaces only:** a heavy extended grotesk headline (all caps, tight leading and tracking, flush left), then a light sans body line with one bold phrase.
+- **Lots of empty space:** generous margins, everything left-aligned to one edge.
+- **Real UI as proof:** a cream dashboard card with a soft shadow; a clean table; a numbered list with red numerals.
+- **One hand-drawn touch** (circled steps and arrows) to keep it human.
+- **Caveat for Elena:** she has said no all caps for emphasis words in her videos. Use the weight and width in lowercase, or keep caps for carousel headlines only (ask).
