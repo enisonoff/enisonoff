@@ -201,3 +201,14 @@ She called it polished. Why it reads expensive:
   - Sources as tilted photo/card collages on a textured surface.
   - One cost or number slammed full-frame.
   - Skip the neon yellow (she found yellow cheesy); use the size and italic-condensed contrast instead.
+
+## @kaye.creatives: "the safest AI tools are lying to you" (explainer), Nov 2026
+79 s, 49k views, 5.7k likes (11.5%). Elena: "more applicable to mine." Closest model for her explainers.
+- **System:** off-white paper (~240,240,242), near-black, ONE brick red. Every graphic uses only these three.
+- **Type:** condensed sans (Anton/Oswald-like), mixed case, left-aligned, tight. Labels as small red tag boxes ("survival", "let me"). Key word in red, big.
+- **Illustration:** flat two-tone shapes with a grainy/risograph texture: prison bars with red hands, a building with red windows, rows of little robot icons, sheep. One metaphor per beat, drawn simply and consistently.
+- **Logos as objects:** app icons on soft embossed rings, labelled with thin leader lines; companies get a tag.
+- **Her shot:** wide, warm, cinematic set (armchair, rug, plants), handheld-ish; sometimes framed as a photo card inside the paper layout with exec headshots pinned beside.
+- **Transitions:** whip blur, and full-screen cuts to the paper illustration world, then back to her.
+- **Rhythm:** about 15 cuts in 79 s; text one phrase at a time, synced to the voice.
+- **For Elena:** the P = NP beats as risograph two-tone illustrations (jigsaw, keys in a house, padlocks, 7×13) on paper with red tags; her shot as a pinned photo card on intro and outro.
