@@ -107,3 +107,9 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Push-ins on footage with her burned-in captions: the crop is computed so the whole caption band stays inside the frame with margin (CAP_BAND clamp in the encryption-rumor ev.py). Never zoom a caption off the sides or bottom.
 - Font combo her audience responded to (outage video): big words in lowercase Anton, small lines in Dosis (Softedge stand-in), acronyms stay uppercase (AI, RSA, ML-KEM). Use it on paper cutaways too. Impact words go creatively around/behind her head on the punch beats, two lines max (small + big); a third line ends up on her forehead.
 - Top safe zone is stricter than 220 px for her: keep all text below ~330 px. Paper cutaways are shifted down 110 px; head words fit between y 340 and 70 px into her hair, with the small line tucked over the big word top-left.
+
+## Burned-in title (her rule, Dec 1; supersedes the zauey chest-title notes above)
+- When she asks for burned-in text, it is an official-looking title ABOVE her head, not on her chest: white editorial serif (Instrument Serif-style, condensed and tight), sentence case, two centered lines, large (about 70-80% of frame width per line), soft shadow, no box, no animation.
+- Placement: in the empty space between the top of frame and her hair (about y 270-480 of 1920), still clear of Instagram's top icons.
+- Reads like a headline with a number where it fits: "Wall Street bought / Anthropic's rumor, +16%". Reference: context/title-reference.png.
+- She often adds this title herself in Edits; only burn one in when she asks.
