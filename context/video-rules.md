@@ -113,3 +113,7 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Placement: in the empty space between the top of frame and her hair (about y 270-480 of 1920), still clear of Instagram's top icons.
 - Reads like a headline with a number where it fits: "Wall Street bought / Anthropic's rumor, +16%". Reference: context/title-reference.png.
 - She often adds this title herself in Edits; only burn one in when she asks.
+
+## Early source flash (her idea, Dec 1, smart-glasses video)
+- When most of a script comes from one article, flash that article's headline early, right after the hook (about 4-7 s), for 1.5-2.5 s. It tells viewers the story is reported and sourced before the first claim lands.
+- Use her screenshot of the headline as-is (outlet, byline, date visible), full width above her head, snapping on and off with her words. Then the specific evidence cards follow (e.g. the DEF CON post).
