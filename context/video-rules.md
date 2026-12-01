@@ -104,3 +104,4 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 ## Openings (her rule, Nov 30, after the P = NP video did well)
 - Never open on a split screen. The first frame is always her, full screen.
 - Burned-in provocative title on the opening, Zauey-style, acting as the video's title: on screen from frame 1 through the hook (~3-4 s), two lines max, inside the side margins and Instagram's safe zone, no animation. Graphics and splits only come after the hook.
+- Push-ins on footage with her burned-in captions: the crop is computed so the whole caption band stays inside the frame with margin (CAP_BAND clamp in the encryption-rumor ev.py). Never zoom a caption off the sides or bottom.
