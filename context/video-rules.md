@@ -117,3 +117,9 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 ## Early source flash (her idea, Dec 1, smart-glasses video)
 - When most of a script comes from one article, flash that article's headline early, right after the hook (about 4-7 s), for 1.5-2.5 s. It tells viewers the story is reported and sourced before the first claim lands.
 - Use her screenshot of the headline as-is (outlet, byline, date visible), full width above her head, snapping on and off with her words. Then the specific evidence cards follow (e.g. the DEF CON post).
+
+## Smart-glasses storyboard notes (Dec 1)
+- Legibility: small lines on paper were hard to read. Use Dosis 800 (not 600) and bump small lines ~25% (kickers ~50 px, sub-lines 60+ px). No thin mono labels.
+- Show the product, don't draw it: when the story is about a device, use footage of the actual device (ask her for a clip) instead of line-art diagrams.
+- Show, don't tell: a line like "AI and style" becomes a pile of celebrity photos wearing the product, not words on screen.
+- Reddit/social evidence: show the screenshot alone so the source is obvious, on a dark background so it blends. No extra stamps or quotes on top.
