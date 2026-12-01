@@ -123,3 +123,5 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Show the product, don't draw it: when the story is about a device, use footage of the actual device (ask her for a clip) instead of line-art diagrams.
 - Show, don't tell: a line like "AI and style" becomes a pile of celebrity photos wearing the product, not words on screen.
 - Reddit/social evidence: show the screenshot alone so the source is obvious, on a dark background so it blends. No extra stamps or quotes on top.
+- Fonts (Dec 1, after storyboard v3): Dosis read as inky. Small lines are now Inter Tight 600, the red emphasis line is Instrument Serif italic (the louismorgner combo), Anton only for big words and numbers. No stroke on any text.
+- Margins: no text may run past the 90 px side margins, including the small lines around her head. Shrink to fit; never let a line touch the edge.
