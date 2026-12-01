@@ -218,3 +218,10 @@ She called it polished. Why it reads expensive:
 - What carried it: a personal-stakes hook ("your bank account is protected by math that AI may have just broken"), one clear explainer spine (check vs find → jigsaw, keys, 7×13), and a timely hook into an evergreen question.
 - Repeat: pick topics that are evergreen questions with a fresh news peg; open with stakes for the viewer's own life.
 - Change next time: open full screen with a provocative burned-in title, never on a split.
+
+## @louismorgner: founder visit reel (Founders Inc), Dec 2026
+19 s, 19.5k views, 1,054 likes. About 15 cuts (one every ~1.3 s). Keyword-comment CTA.
+- **Type:** the narration itself, one word at a time, in a clean white sans (Inter-like, medium weight, tight). It's placed in the empty space of each shot (wall, sky, doorway) and moves with the composition; sometimes it sits partly behind the subject. No boxes, no colour, no second font.
+- **Rhythm:** a new shot or word every beat; B-roll is the place itself, plus real screens (a phone in hands showing the app), a website hero, a logo flash (Founders Inc), and an establishing shot (San Francisco).
+- **Look:** warm, filmic, handheld; restraint makes it feel premium.
+- **For Elena:** needs footage without burned-in captions, since the word-by-word type is the caption. Show sources on a real phone in hand. Add quick logo and establishing flashes (~1 s). Cut faster in the hook.
