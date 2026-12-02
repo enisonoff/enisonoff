@@ -60,10 +60,25 @@ def s_wired(t, g):
     return im
 
 DARK = (18, 18, 20)
+def _load_clip(path):
+    w, h = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', path], capture_output=True, text=True).stdout.split(','))
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], capture_output=True).stdout; n = w * h * 4
+    return [Image.frombuffer('RGBA', (w, h), raw[i:i + n]) for i in range(0, len(raw) - n + 1, n)]
+ULX = (592, 1017, 18, 263); ULY = (972, 1001)   # 'no exception for recording glasses' / 'with prescription lenses' in clip pixels
+REDDIT = _load_clip(V + '/reddit/clip.mp4')
 def s_defcon(t, g):
     """just the reddit screenshot on a dark background so it blends (her note)"""
     im = darkbg()
-    placeholder(im, t, 7.0, 90, 330, 900, 1000, "reddit DEF CON screenshot\n(placeholder)")
+    k = ease(t, 6.95, 0.16)
+    if k > 0:   # r/Defcon post, last play-through only (no replay/end screen): source 4.0-8.8 s of her recording
+        fr = REDDIT[min(int((t - 6.90) * 30), len(REDDIT) - 1)]
+        m = Image.new('L', fr.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, fr.width - 1, fr.height - 1], 28, fill=255); fr = fr.copy(); fr.putalpha(m)
+        im.alpha_composite(fr, ((W - fr.width) // 2, 300 + int(30 * (1 - k))))
+        ku = ease(t, 8.8, 0.45)      # underline the post's own words on "even for people who need to see"
+        if ku > 0:
+            x0, y0 = (W - fr.width) // 2, 300 + int(30 * (1 - k)); dd = ImageDraw.Draw(im)
+            for (a_, b_, yy, kk) in ((ULX[0], ULX[1], ULY[0], min(ku * 1.6, 1)), (ULX[2], ULX[3], ULY[1], max(0, ku * 1.6 - 0.6))):
+                if kk > 0: dd.rectangle([x0 + a_, y0 + yy, x0 + a_ + (b_ - a_) * kk, y0 + yy + 6], fill=RED + (255,))
     return im
 
 def s_timeline(t, g):
@@ -78,17 +93,25 @@ def s_timeline(t, g):
         _put0(im, t, 23.0, yr, _ANTON(170), col, int(x - 120), y - 300)   # slides in from off screen: no fit
     if t < 29.1: put(im, t, 23.0, 'google glass', _DOSIS(80), INK, int(x13 - 120), y + 50)
     if t < 29.1: put(im, t, 28.2, 'a camera on your face', ITAL(60), RED, int(x13 - 120), y + 140)
-    PILE = [(29.6, 'kylie jenner', 330, 640, -7), (31.4, 'jennie', 730, 720, 6), (32.6, 'kendall jenner', 530, 1040, -3)]
-    if t >= 29.4:      # show, don't tell: celebrity photos in the glasses pile up
-        for t0, who, cx, cy, rot in PILE:
+    PILE = [(29.6, 'pile/3.webp', 330, 650, -7), (31.4, 'pile/1.jpg', 740, 700, 6), (32.6, 'pile/2.jpg', 520, 1060, -3)]
+    if t >= 29.4:      # show, don't tell: celebrity photos in the glasses pile up (no name labels, her note)
+        for t0, fn, cx, cy, rot in PILE:
             k = ease(t, t0, 0.14)
             if k <= 0: continue
-            c = Image.new('RGBA', (400, 500), (255, 255, 255, 255)); cd = ImageDraw.Draw(c); cd.rectangle([18, 18, 382, 410], fill=(70, 70, 76, 255))
-            f = _DOSIS(44); cd.text((200 - f.getlength(who) / 2, 425), who, font=f, fill=INK + (255,)); f2 = _DOSIS(34); cd.text((200 - f2.getlength('photo') / 2, 190), 'photo', font=f2, fill=(200, 200, 200, 255))
+            c = polaroid(INS + fn)
             c = c.rotate(rot, resample=Image.BICUBIC, expand=True); s_ = 1.25 - 0.25 * k; c = c.resize((int(c.width * s_), int(c.height * s_)))
             sh = Image.new('RGBA', (c.width + 60, c.height + 60), (0, 0, 0, 0)); sh.paste(Image.new('RGBA', c.size, (0, 0, 0, 90)), (30, 42), c.getchannel('A')); sh = sh.filter(ImageFilter.GaussianBlur(14))
             im.alpha_composite(sh, (int(cx - c.width / 2 - 30), int(cy - c.height / 2 - 30))); im.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2)))
     return im
+
+_POL = {}
+def polaroid(path, w=420, h=520):
+    """white-bordered print, photo cropped to fill (faces sit in the upper third)"""
+    if path not in _POL:
+        ph = Image.open(path).convert('RGB'); iw, ih = w - 36, h - 36; sc = max(iw / ph.width, ih / ph.height)
+        ph = ph.resize((int(ph.width * sc) + 1, int(ph.height * sc) + 1), Image.LANCZOS); x0 = (ph.width - iw) // 2; y0 = int((ph.height - ih) * 0.25)
+        c = Image.new('RGBA', (w, h), (255, 255, 255, 255)); c.paste(ph.crop((x0, y0, x0 + iw, y0 + ih)), (18, 18)); _POL[path] = c
+    return _POL[path]
 
 def glasses_art(d, cx, cy, s, led_r, k_circle, t, im):
     """line-art frames: two lenses, bridge, temples; camera on the left hinge, LED on the right"""
@@ -104,13 +127,23 @@ def glasses_art(d, cx, cy, s, led_r, k_circle, t, im):
     if k_circle > 0: d.arc([ledx - 75, hy - 75, ledx + 75, hy + 75], -90, -90 + 360 * k_circle, fill=RED + (255,), width=7)
     return camx, ledx, hy
 
+_LED = None
 def s_light(t, g):
+    """her photo of the glasses: the white LED by the left hinge (459x668 source, LED at 163,213)"""
+    global _LED
     im = darkbg()
-    placeholder(im, t, 43.75, 90, 330, 900, 900, "Meta ad clip\n(placeholder)")
+    if _LED is None: _LED = Image.open(INS + 'pile/1.jpg').convert('RGBA')
+    z = 1.0 if t < 59.2 else 1.0 + 0.9 * (1 - (1 - min((t - 59.2) / 1.6, 1)) ** 3)   # push toward the light
+    sc = 900 / _LED.width * z; ph = _LED.resize((int(_LED.width * sc), int(_LED.height * sc)), Image.LANCZOS)
+    lx, ly = 163 * sc, 213 * sc; bx, by = 90 + 163 * 900 / 459, 330 + 213 * 900 / 459   # LED stays put on screen
+    px, py = bx - lx, by - ly; box = Image.new('RGBA', (900, 940), (0, 0, 0, 0)); box.paste(ph, (int(px - 90), int(py - 330)))
+    m = Image.new('L', box.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 899, 939], 28, fill=255); box.putalpha(Image.fromarray(np.minimum(np.asarray(box.getchannel('A')), np.asarray(m))))
+    kin = ease(t, 43.75, 0.16) if t < 50 else 1
+    if kin > 0: im.alpha_composite(box, (90, 330 + int(30 * (1 - kin))))
     k = ease(t, 46.1, 0.35) if t < 50 else 1
-    if k > 0: ImageDraw.Draw(im).arc([760, 520, 920, 680], -90, -90 + 360 * k, fill=RED + (255,), width=9)
-    if 46.1 <= t < 50: put(im, t, 46.1, 'the only warning', ITAL(80), RED, M, 1260)
-    if t >= 59.2: put(im, t, 60.3, 'not enough warning.', _ANTON(120), RED, M, 1260)
+    if k > 0: ImageDraw.Draw(im).arc([bx - 70, by - 70, bx + 70, by + 70], -90, -90 + 360 * k, fill=RED + (255,), width=9)
+    if 46.1 <= t < 50: put(im, t, 46.1, 'the only warning', ITAL(80), RED, M, 1300)
+    if t >= 59.2: put(im, t, 60.3, 'not enough warning.', _ANTON(120), RED, M, 1290)
     return im
 def s_light_old(t, g):
     im = paper(); d = ImageDraw.Draw(im)
@@ -121,15 +154,83 @@ def s_light_old(t, g):
     if t >= 59.2: put(im, t, 60.3, 'not enough warning.', _ANTON(110), RED, M, 1020)
     return im
 
+_G3 = None
+def glasses3d():
+    """cardboard red/cyan 3D glasses, drawn at 2x: tinted see-through lenses, gloss, fold creases, arms, shadow"""
+    global _G3
+    if _G3 is not None: return _G3
+    S = 2; w, h = 600 * S, 300 * S; g = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(g)
+    for sx in (-1, 1):   # arms, folded back behind the frame
+        x0 = w / 2 + sx * 270 * S; d.polygon([(x0, 95 * S), (x0 + sx * 40 * S, 40 * S), (x0 + sx * 52 * S, 52 * S), (x0 + sx * 8 * S, 128 * S)], fill=(228, 226, 220, 255))
+        d.line([(x0 + sx * 4 * S, 110 * S), (x0 + sx * 46 * S, 46 * S)], fill=(190, 186, 178, 255), width=2 * S)
+    fr = Image.new('L', (w, h), 0); fd = ImageDraw.Draw(fr); fd.rounded_rectangle([30 * S, 70 * S, w - 30 * S, 240 * S], 40 * S, fill=255)
+    fd.polygon([(w / 2 - 40 * S, 240 * S), (w / 2, 175 * S), (w / 2 + 40 * S, 240 * S)], fill=0); fd.ellipse([w / 2 - 22 * S, 165 * S, w / 2 + 22 * S, 205 * S], fill=0)
+    holes = [(70 * S, 100 * S, 280 * S, 215 * S), (w - 280 * S, 100 * S, w - 70 * S, 215 * S)]
+    for hb in holes: fd.rounded_rectangle(hb, 26 * S, fill=0)
+    card_ = Image.new('RGBA', (w, h), (0, 0, 0, 0)); grad = np.linspace(255, 236, h)[:, None].repeat(w, 1)
+    card_ = Image.fromarray(np.dstack([grad, grad, grad - 4, np.asarray(fr)]).astype(np.uint8), 'RGBA')
+    sh = Image.new('RGBA', (w, h), (0, 0, 0, 0)); sh.putalpha(fr.point(lambda v: v * 70 // 255)); sh = sh.filter(ImageFilter.GaussianBlur(14 * S))
+    g.alpha_composite(sh, (0, 16 * S))
+    lens = Image.new('RGBA', (w, h), (0, 0, 0, 0)); ld = ImageDraw.Draw(lens)
+    ld.rounded_rectangle(holes[0], 26 * S, fill=(214, 36, 48, 150)); ld.rounded_rectangle(holes[1], 26 * S, fill=(28, 168, 226, 150))
+    gl = Image.new('L', (w, h), 0); ImageDraw.Draw(gl).polygon([(110 * S, 215 * S), (190 * S, 100 * S), (230 * S, 100 * S), (150 * S, 215 * S)], fill=60)
+    gl2 = gl.transform(gl.size, Image.AFFINE, (1, 0, -(w - 350 * S), 0, 1, 0)); gl = Image.fromarray(np.maximum(np.asarray(gl), np.asarray(gl2)))
+    hm = Image.new('L', (w, h), 0); [ImageDraw.Draw(hm).rounded_rectangle(hb, 26 * S, fill=255) for hb in holes]
+    gloss = Image.new('RGBA', (w, h), (255, 255, 255, 0)); gloss.putalpha(Image.fromarray(np.minimum(np.asarray(gl), np.asarray(hm))))
+    g.alpha_composite(lens); g.alpha_composite(gloss); g.alpha_composite(card_)
+    ed = ImageDraw.Draw(g); ed.rounded_rectangle([30 * S, 70 * S, w - 30 * S, 240 * S], 40 * S, outline=(176, 172, 164, 255), width=2 * S)
+    for hb in holes: ed.rounded_rectangle(hb, 26 * S, outline=(150, 146, 138, 255), width=3 * S)
+    for x in (40 * S, w - 40 * S): ed.line([(x, 92 * S), (x, 220 * S)], fill=(214, 210, 202, 255), width=2 * S)   # fold creases at the hinges
+    _G3 = g.resize((w // S, h // S), Image.LANCZOS); return _G3
+
+KY = None
+def s_kylie(t, g):
+    """Meta's 'Introducing Kylie Jenner x Meta Glasses' video (her screen recording): robe shot, then the 'by Kylie' billboard"""
+    global KY
+    if KY is None: KY = _load_clip(V + '/kylie/clip.mp4')
+    im = darkbg(); put(im, t, 37.05, 'META GLASSES × KYLIE JENNER', MONO(32), RED, M, 520)
+    k = ease(t, 37.1, 0.16)
+    if k > 0:
+        fr = KY[min(int((t - 37.0) * 30), len(KY) - 1)].copy()
+        m = Image.new('L', fr.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, fr.width - 1, fr.height - 1], 28, fill=255); fr.putalpha(m)
+        im.alpha_composite(fr, (20, 600 + int(30 * (1 - k))))
+    if t >= 39.4: put(im, t, 39.45, 'sold millions', _ANTON(130), (250, 247, 240), M, 1210)
+    return im
+
+def glasses_wipe(page, g, t, t0=73.50, dur=0.85):
+    """the 3D glasses sweep across on '3D glasses', wiping the page away and revealing her behind them"""
+    u = min(max((t - t0) / dur, 0), 1); e = u * u * (3 - 2 * u)
+    gl = glasses3d(); sc = 1.9; gl = gl.resize((int(gl.width * sc), int(gl.height * sc)), Image.LANCZOS)
+    gl = gl.rotate(14 - 22 * e, resample=Image.BICUBIC, expand=True)
+    gx = -gl.width / 2 + (W + gl.width) * e; gy = 900 + 120 * math.sin(math.pi * e)
+    seam = int(gx)                                     # left of the glasses' centre: her footage; right: the page
+    out = g.copy().convert('RGBA')
+    if seam < W: out.alpha_composite(page.crop((max(seam, 0), 0, W, H)), (max(seam, 0), 0))
+    sh = Image.new('RGBA', (gl.width + 80, gl.height + 80), (0, 0, 0, 0)); sh.paste(Image.new('RGBA', gl.size, (0, 0, 0, 110)), (40, 70), gl.getchannel('A')); sh = sh.filter(ImageFilter.GaussianBlur(20))
+    out.alpha_composite(sh, (int(gx - gl.width / 2 - 40), int(gy - gl.height / 2 - 40)), ) if gx - gl.width / 2 - 40 >= 0 else out.paste(sh, (int(gx - gl.width / 2 - 40), int(gy - gl.height / 2 - 40)), sh)
+    out.paste(gl, (int(gx - gl.width / 2), int(gy - gl.height / 2)), gl)
+    return out
+
+AD = None
+def s_ad(t, g):
+    global AD
+    if AD is None: AD = _load_clip(V + '/ad/clip.mp4')
+    im = darkbg(); put(im, t, 117.85, "META'S OWN AD", MONO(32), RED, M, 520)
+    k = ease(t, 117.9, 0.16)
+    if k > 0:
+        fr = AD[min(int((t - 117.8) * 30), len(AD) - 1)].copy()
+        m = Image.new('L', fr.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, fr.width - 1, fr.height - 1], 28, fill=255); fr.putalpha(m)
+        im.alpha_composite(fr, (20, 600 + int(30 * (1 - k))))
+    return im
+
 def s_courts(t, g):
     im = paper(); put(im, t, 66.55, 'NEW YORK STATE COURTS', MONO(32), RED, M, 300)
     card(im, t, 66.6, INS + 'ny_courts.jpg', (0, 40, 1206, 470), W / 2, 600, 920, -0.6)
     if t >= 71.9: put(im, t, 71.9, 'hand them over at the door', _DOSIS(77), INK, M, 900)
-    if t >= 73.3: put(im, t, 73.6, 'like 3D glasses.', ITAL(80), RED, M, 990)
     return im
 
 ROWS = [(79.8, 'courts', 'new york', None), (80.2, 'pools', 'brisbane · 21 of them', None),
-        (86.4, 'schools', '', None), (90.0, 'exams', 'south korea', None)]
+        (86.4, 'schools', 'victoria · 2027', None), (90.0, 'exams', 'south korea', None)]
 def s_list(t, g):
     im = paper(); put(im, t, 79.7, 'banned in', _ANTON(150), INK, M, 260)
     for i, (t0, what, where, flag) in enumerate(ROWS):
@@ -146,13 +247,47 @@ def s_nyt(t, g):
         put(im, t, 103.6, 'meta says:', _DOSIS(65), INK, M, 1060); put(im, t, 103.7, '"nothing like that has launched"', ITAL(76), RED, M, 1140)
     return im
 
+WIRED_TXT = ("NameTag would revive a type of technology Meta said it had sunsetted in 2021, when the company announced it would "
+             "delete more than a billion faceprints belonging to Facebook users following years of controversy over its photo-tagging "
+             "system. Meta ultimately paid $650 million to settle a class-action lawsuit brought by Illinois users and, in 2024, agreed "
+             "to a separate $1.4 billion settlement with Texas over allegations it had unlawfully collected biometric data from users.")
+UNDER = [(112.4, 'sunsetted in 2021'), (113.6, 'delete more than a billion faceprints'), (114.1, '$650 million'), (116.3, 'unlawfully collected biometric data')]
+_WL = None
+def wired_layout(f, maxw):
+    """word positions for the WIRED paragraph: [(word, x, line)]"""
+    out = []; x = 0; ln = 0; sp = f.getlength(' ')
+    for w in WIRED_TXT.split(' '):
+        wl = f.getlength(w)
+        if x and x + wl > maxw: x = 0; ln += 1
+        out.append((w, x, ln)); x += wl + sp
+    return out
 def s_lawsuit(t, g):
-    im = paper(); put(im, t, 110.2, '2021', _ANTON(150), INK, M, 300)
-    put(im, t, 110.4, 'facebook shuts off face recognition', _DOSIS(67), INK, M, 500)
-    if t >= 114.0:
-        k = 1 - (1 - min(max((t - 114.1) / 0.9, 0), 1)) ** 3; v = int(round(650 * k))
-        put(im, t, 114.1, f'${v}M', _ANTON(300), RED, M, 640)
-    if t >= 116.7: put(im, t, 116.7, 'for scanning faces without permission', ITAL(60), INK, M, 1020)
+    """WIRED's paragraph typed out in dark mode (her pick over Gemini and the explainer), red underlines on her words"""
+    global _WL
+    im = darkbg(); f = _DOSIS(50); lh = 64; cx0, cw = M, W - 2 * M; pad = 44
+    if _WL is None: _WL = wired_layout(f, cw - 2 * pad)
+    nl = _WL[-1][2] + 1; ch = nl * lh + 2 * pad
+    k = ease(t, 110.25, 0.16)
+    if k <= 0: return im
+    y0 = 330 + int(30 * (1 - k)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([cx0, y0, cx0 + cw, y0 + ch], 26, fill=(32, 32, 36, 255))
+    for w, x, ln in _WL: d.text((cx0 + pad + x, y0 + pad + ln * lh), w, font=f, fill=(236, 233, 226, 255))
+    words = [w for w, _, _ in _WL]
+    for t0, phrase in UNDER:
+        u = ease(t, t0, 0.35)
+        if u <= 0: continue
+        pw = phrase.split(' ')
+        for i in range(len(words) - len(pw) + 1):
+            if [x.strip(',.') for x in words[i:i + len(pw)]] == [x.strip(',.') for x in pw]:
+                segs = {}
+                for w, x, ln in _WL[i:i + len(pw)]:
+                    a_, b_ = segs.get(ln, (x, x)); segs[ln] = (min(a_, x), max(b_, x + f.getlength(w.rstrip(',.'))))
+                tot = sum(b_ - a_ for a_, b_ in segs.values()); done = tot * u
+                for ln in sorted(segs):
+                    a_, b_ = segs[ln]; seg = min(b_ - a_, done); done -= seg
+                    if seg > 0: d.rectangle([cx0 + pad + a_, y0 + pad + ln * lh + 56, cx0 + pad + a_ + seg, y0 + pad + ln * lh + 62], fill=RED + (255,))
+                break
+    put(im, t, 110.3, 'SOURCE: WIRED', MONO(22), (150, 146, 140), cx0, y0 + ch + 24)
     return im
 
 def camera_icon(d, cx, cy, s):
@@ -171,15 +306,13 @@ def s_shrink(t, g):
     if t >= 149.9: put(im, t, 149.9, "who's recording?", _ANTON(130), RED, M, 1060)
     return im
 
-SC = [(3.70, 5.33, s_wired), (6.90, 11.63, s_defcon), (23.00, 33.20, s_timeline), (43.70, 47.30, s_light), (55.50, 61.40, s_light),
-      (66.50, 74.90, s_courts), (79.60, 91.80, s_list), (98.20, 106.10, s_nyt), (108.70, 117.80, s_lawsuit), (145.20, 151.40, s_shrink)]
+SC = [(3.70, 5.33, s_wired), (6.90, 11.63, s_defcon), (23.00, 33.20, s_timeline), (43.70, 47.30, s_light), (55.50, 61.40, s_light), (37.00, 40.00, s_kylie), (117.80, 123.40, s_ad),
+      (66.50, 74.90, s_courts), (79.60, 91.80, s_list), (98.20, 106.10, s_nyt), (110.15, 117.80, s_lawsuit), (145.20, 151.40, s_shrink)]
 HEADS = [  # (start, end, t_small, small, t_big, big, red_big)
     (1.40, 3.70, 3.20, 'meta smart glasses', 1.65, 'banned', True),
-    (37.00, 40.00, 37.10, 'teamed up with kylie jenner', 39.45, 'millions', False),
-    (61.40, 64.00, 61.50, 'how do you know if I\'m a', 62.05, 'creep', True),
-    (120.90, 123.40, 120.95, 'they also help people with', 122.25, 'vision loss', False),
+    (61.40, 64.00, 61.50, '', 62.05, 'creep', True),
 ]
-BELOW = {61.40: (62.85, 'or just farsighted?')}
+BELOW = {61.40: (62.85, 'or farsighted?')}
 CAP_BAND = (120, 1240, 960, 1330)
 PUSH = [(61.40, 64.00, 1.15)]
 
@@ -192,7 +325,7 @@ def head_items(a, b, ts, small, tb, big, red):
         ff = sf
         while ff.getlength(txt) > W - 2 * M: ff = ff.font_variant(size=ff.size - 2)
         return ff, min(max(x0, M), W - M - ff.getlength(txt))
-    f1, x1 = fitx(small, x + 6); front = [r.Item(ts, small, f1, (250, 247, 240), y + bb[1] - f1.size - 6, x1, shadow=True)]
+    f1, x1 = fitx(small or ' ', x + 6); front = [r.Item(ts, small, f1, (250, 247, 240), y + bb[1] - f1.size - 6, x1, shadow=True)] if small else []
     if a in BELOW:
         f2, x2 = fitx(BELOW[a][1], x + f.getlength(big) - sf.getlength(BELOW[a][1])); front.append(r.Item(BELOW[a][0], BELOW[a][1], f2, (250, 247, 240), y + bb[3] + 10, x2, shadow=True))
     return back, front
@@ -213,8 +346,9 @@ def compose(frame_, fi, t):
     for a, b, fn in SC:
         if a <= t < b:
             im = fn(t, g); low = paper(); low.alpha_composite(im.crop((0, 0, W, H - 110)), (0, 110)); im = low
-            if fn in (s_defcon, s_light): low = darkbg(); low.alpha_composite(fn(t, g).crop((0, 0, W, H - 110)), (0, 110)); im = low; _L.INK = (250, 247, 240)
-            ink_caption(im, t, 1560); _L.INK = INK; return whip(im, t, a, b)
+            if fn in (s_defcon, s_light, s_ad, s_kylie, s_lawsuit): low = darkbg(); low.alpha_composite(fn(t, g).crop((0, 0, W, H - 110)), (0, 110)); im = low; _L.INK = (250, 247, 240)
+            ink_caption(im, t, 1560); _L.INK = INK
+            return whip(im, t, a, b)
     global HEAD_IT
     if HEAD_IT is None: HEAD_IT = [(h[0], h[1]) + head_items(*h) for h in HEADS]
     for a, b, back, front in HEAD_IT:
@@ -232,16 +366,47 @@ def src(t):
     return Image.frombuffer('RGB', (W, H), raw)
 
 if __name__ == '__main__' and sys.argv[1:2] == ['sb']:
-    T_ = [(3.4, '0:01 banned'), (4.9, '0:04 WIRED flash'), (10.9, '0:07 DEF CON (placeholder)'), (27.9, '0:23 2013'), (33.0, '0:29 2026'),
-          (39.8, '0:37 millions'), (46.9, '0:44 the light'), (60.9, '0:56 not enough'), (63.4, '1:01 creep'), (74.5, '1:06 NY courts'),
-          (91.3, '1:20 banned in'), (104.6, '1:39 NYT'), (117.4, '1:50 $650M'), (123.0, '2:01 vision loss'), (147.2, '2:25 shrinking'), (151.0, '2:30 who\'s recording')]
+    T_ = [(3.4, '0:01 banned'), (4.9, '0:04 WIRED flash'), (10.0, '0:07 DEF CON reddit'), (27.9, '0:23 2013'), (33.0, '0:29 2026'),
+          (38.2, '0:37 Kylie video'), (39.8, '0:39 sold millions'), (46.9, '0:44 the light'), (60.9, '0:56 not enough'), (63.4, '1:01 creep'), (72.5, '1:06 NY courts'), (73.75, '1:13 3D glasses wipe'), (74.1, '1:14 wipe → you'),
+          (91.3, '1:20 banned in'), (104.6, '1:39 NYT'), (117.4, '1:50 the lawsuit'), (122.9, '1:58 Meta ad: future is for everyone'), (147.2, '2:25 shrinking'), (151.0, '2:30 who\'s recording')]
     if sys.argv[2:3]: T_ = [x for x in T_ if x[1].split(' ', 1)[1] in sys.argv[2].split(',')]
     tiles = [(compose(src(t), round(t * 30), t), n) for t, n in T_]
     cols, tw, th, pad, lab = 8, 220, 391, 6, 24
-    sh = Image.new('RGB', (cols * (tw + pad) + pad, 2 * (th + lab + pad) + pad), (24, 24, 24)); d = ImageDraw.Draw(sh)
+    sh = Image.new('RGB', (cols * (tw + pad) + pad, -(-len(tiles) // cols) * (th + lab + pad) + pad), (24, 24, 24)); d = ImageDraw.Draw(sh)
     for i, (im, n) in enumerate(tiles):
         x = pad + (i % cols) * (tw + pad); y = pad + (i // cols) * (th + lab + pad)
         sh.paste(im.convert('RGB').resize((tw, th), Image.LANCZOS), (x, y)); d.text((x, y + th + 4), n, font=r.SUB(14), fill=(255, 232, 0))
-    sh.save(V + '/sb6.png')
+    sh.save(V + '/sb13.png')
     for t, n in T_: pass
     print('ok')
+
+
+def clean_edges():
+    """graphic edges snap to her cuts (no 1-frame flashes), tiny gaps between graphics closed"""
+    global SC
+    cuts = sorted(float(x) for x in open(V + '/jc.txt').read().split())
+    out = []
+    for a, b, fn in sorted(SC, key=lambda x: x[0]):
+        nb = [c for c in cuts if 0 <= c - b < 0.30]; na = [c for c in cuts if 0 < a - c < 0.25]
+        if nb: b = nb[0] + 0.001
+        if na and (not out or na[-1] > out[-1][1]): a = na[-1] - 0.001
+        out.append((a, b, fn))
+    for i in range(len(out) - 1):
+        if 0 < out[i + 1][0] - out[i][1] < 0.6: out[i] = (out[i][0], out[i + 1][0], out[i][2])
+    SC = out
+
+def render(out):
+    clean_edges(); fs = W * H * 3
+    src_ = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', V + '/raw.mp4', '-vf', 'fps=30,scale=1080:1920:flags=lanczos', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-i', V + '/raw.mp4', '-map', '0:v', '-map', '1:a',
+                            '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k',
+                            '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    fi = 0
+    while True:
+        b = src_.stdout.read(fs)
+        if len(b) < fs: break
+        enc.stdin.write(compose(Image.frombuffer('RGB', (W, H), b), fi, fi / 30).convert('RGB').tobytes()); fi += 1
+        if fi % 900 == 0: print('frame', fi, flush=True)
+    enc.stdin.close(); enc.wait(); print('wrote', out)
+
+if __name__ == '__main__' and sys.argv[1:2] == ['render']: render(sys.argv[2])
