@@ -132,3 +132,5 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Photo piles (Dec 2): no name labels on the photos; the pictures carry it.
 - Drawn props should look like the object (3D glasses: cardboard frame with shading, see-through red/cyan lenses, gloss, folded arms, soft shadow), not flat icons.
 - Device "only warning" beats: use a photo where the LED is visible, circle the LED, push in toward it on the punchline.
+- Company ads (Dec 2): use a company's own ad footage where she quotes the company's pitch ("Meta says the glasses help..."), labelled "META'S OWN AD", ending on the ad's own tagline ("The future is for everyone."). Not as illustration for criticism. Cut player overlays, progress bars and the logo end card.
+- Lawsuit numbers: explain the conditions in a short numbered card (what was scanned, which law, the settlement) instead of a bare dollar figure.
