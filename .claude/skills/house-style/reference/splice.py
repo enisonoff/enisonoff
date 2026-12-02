@@ -13,7 +13,11 @@ while True:
     if len(b) < fs: break
     enc.stdin.write(G.compose(Image.frombuffer('RGB', (W, H), b), fi, fi / 30).convert('RGB').tobytes()); fi += 1
 enc.stdin.close(); enc.wait(); print('seg frames', fi - f0)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', base, '-i', 'seg.mp4', '-filter_complex',
-                f'[0:v]trim=end_frame={f0},setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[0:v]trim=start_frame={f1},setpts=PTS-STARTPTS[c];[a][b][c]concat=n=3:v=1[v]',
-                '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', out], check=True)
+# low-memory join: encode head and tail separately with the same settings, then concat-demux (no big filter graph)
+enc_args = ['-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-an']
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', base, '-frames:v', str(f0)] + enc_args + ['head.mp4'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{f1/30:.4f}', '-i', base] + enc_args + ['tail.mp4'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'seg.mp4'] + enc_args + ['seg2.mp4'], check=True)
+open('parts.txt', 'w').write("file 'head.mp4'\nfile 'seg2.mp4'\nfile 'tail.mp4'\n")
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'parts.txt', '-i', base, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', out], check=True)
 print('wrote', out)
