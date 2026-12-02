@@ -133,7 +133,9 @@ def s_light(t, g):
     global _LED
     im = darkbg()
     if _LED is None: _LED = Image.open(INS + 'pile/1.jpg').convert('RGBA')
-    z = 1.0 if t < 59.2 else 1.0 + 0.9 * (1 - (1 - min((t - 59.2) / 1.6, 1)) ** 3)   # push toward the light
+    ez = lambda t0, d: 1 - (1 - min(max((t - t0) / d, 0), 1)) ** 3
+    if t < 52: z = 1.0 + 1.6 * ez(47.95, 0.7)        # 'this small light, right near the lens': zoom onto the LED (replaces her cropped insert)
+    else: z = 1.0 + 0.9 * ez(59.2, 1.6)              # push toward the light on 'not enough warning'
     sc = 900 / _LED.width * z; ph = _LED.resize((int(_LED.width * sc), int(_LED.height * sc)), Image.LANCZOS)
     lx, ly = 163 * sc, 213 * sc; bx, by = 90 + 163 * 900 / 459, 330 + 213 * 900 / 459   # LED stays put on screen
     px, py = bx - lx, by - ly; box = Image.new('RGBA', (900, 940), (0, 0, 0, 0)); box.paste(ph, (int(px - 90), int(py - 330)))
@@ -306,7 +308,7 @@ def s_shrink(t, g):
     if t >= 149.9: put(im, t, 149.9, "who's recording?", _ANTON(130), RED, M, 1060)
     return im
 
-SC = [(3.70, 5.33, s_wired), (6.90, 11.63, s_defcon), (23.00, 33.20, s_timeline), (43.70, 47.30, s_light), (55.50, 61.40, s_light), (37.00, 40.00, s_kylie), (117.80, 123.40, s_ad),
+SC = [(3.70, 5.33, s_wired), (6.90, 11.63, s_defcon), (23.00, 33.20, s_timeline), (43.70, 50.00, s_light), (55.50, 61.40, s_light), (37.00, 40.00, s_kylie), (117.80, 123.40, s_ad),
       (66.50, 74.90, s_courts), (79.60, 91.80, s_list), (98.20, 106.10, s_nyt), (110.15, 117.80, s_lawsuit), (145.20, 151.40, s_shrink)]
 HEADS = [  # (start, end, t_small, small, t_big, big, red_big)
     (1.40, 3.70, 3.20, 'meta smart glasses', 1.65, 'banned', True),

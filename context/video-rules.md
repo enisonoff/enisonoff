@@ -135,3 +135,5 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Company ads (Dec 2): use a company's own ad footage where she quotes the company's pitch ("Meta says the glasses help..."), labelled "META'S OWN AD", ending on the ad's own tagline ("The future is for everyone."). Not as illustration for criticism. Cut player overlays, progress bars and the logo end card.
 - Lawsuit numbers: she rejected both the bare dollar figure and a numbered explainer card. Show the reporting itself: retype the article paragraph (WIRED, not an AI answer) in a dark-mode card in the approved sans, small 'SOURCE: WIRED' note under it, red underlines sweeping under the phrases she says. She likes dark mode for these.
 - Head words carry only the punch: 'creep / or farsighted?', not the whole sentence (her captions already say it).
+- "Small light near the lens" (Dec 2): zoom straight into the LED on the product photo and hold; don't cut to her own cropped insert of the same thing.
+- Small fixes after a final render: re-render only the changed seconds and splice (house-style/reference/splice.py pattern: seek with -ss before -i, never trim after fps).
