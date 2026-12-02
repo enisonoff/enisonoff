@@ -138,3 +138,4 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - "Small light near the lens" (Dec 2): zoom straight into the LED on the product photo and hold; don't cut to her own cropped insert of the same thing.
 - Small fixes after a final render: re-render only the changed seconds and splice (house-style/reference/splice.py pattern: seek with -ss before -i, never trim after fps).
 - Product shots on paper (Dec 2): her studio photo on white goes under its label, multiplied into the paper so the white background disappears (Google Glass under 'google glass').
+- Hook sign (Dec 2): a drawn no-glasses warning sign (white disc, black frames, red ring + slash) slams on beside her head on 'banned', tucked behind her hair, no label. Product photos she sends stay photos; only draw what she asks to be drawn.

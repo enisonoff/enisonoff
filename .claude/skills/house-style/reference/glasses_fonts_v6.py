@@ -85,7 +85,7 @@ _GGI = None
 def _GG():
     global _GGI
     if _GGI is None:
-        g = Image.open(INS + 'google_glass_2013.png').convert('RGBA'); w = 820; _GGI = g.resize((w, int(g.height * w / g.width)), Image.LANCZOS)
+        g = Image.open(INS + 'google_glass.png').convert('RGB'); w = 760; _GGI = g.resize((w, int(g.height * w / g.width)), Image.LANCZOS)
     return _GGI
 
 def s_timeline(t, g):
@@ -100,8 +100,10 @@ def s_timeline(t, g):
         _put0(im, t, 23.0, yr, _ANTON(170), col, int(x - 120), y - 300)   # slides in from off screen: no fit
     if t < 29.1: put(im, t, 23.0, 'google glass', _DOSIS(80), INK, int(x13 - 120), y + 50)
     kg = ease(t, 23.65, 0.16)
-    if t < 29.1 and kg > 0:     # drawn 2013 Explorer Edition Glass (draw_glass.py), right under the label
-        im.alpha_composite(_GG(), (int(x13 - 150), y + 110 + int(24 * (1 - kg))))
+    if t < 29.1 and kg > 0:     # her product shot of Google Glass, right under the label, multiplied into the paper
+        gg = _GG(); px, py = int(x13 - 120), y + 150 + int(24 * (1 - kg))
+        a_ = np.asarray(gg).astype(np.float32) / 255; base = np.asarray(im.crop((px, py, px + gg.width, py + gg.height)).convert('RGB')).astype(np.float32) / 255
+        im.alpha_composite(Image.fromarray((np.clip(base * a_, 0, 1) * 255).astype(np.uint8)).convert('RGBA'), (px, py))
     PILE = [(29.6, 'pile/3.webp', 330, 650, -7), (31.4, 'pile/1.jpg', 740, 700, 6), (32.6, 'pile/2.jpg', 520, 1060, -3)]
     if t >= 29.4:      # show, don't tell: celebrity photos in the glasses pile up (no name labels, her note)
         for t0, fn, cx, cy, rot in PILE:
@@ -222,6 +224,34 @@ def glasses_wipe(page, g, t, t0=73.50, dur=0.85):
     out.paste(gl, (int(gx - gl.width / 2), int(gy - gl.height / 2)), gl)
     return out
 
+_SIGN = None
+def no_glasses_sign(d=300):
+    """drawn no-glasses sign: white disc, black square-framed glasses, red ring and slash (drawn at 3x)"""
+    global _SIGN
+    if _SIGN is not None: return _SIGN
+    S = 3; D = d * S; im = Image.new('RGBA', (D, D), (0, 0, 0, 0)); g = ImageDraw.Draw(im); c = D / 2
+    g.ellipse([0, 0, D - 1, D - 1], fill=(250, 250, 248, 255))
+    lw = int(D * 0.055); ly0, ly1 = c - D * 0.15, c + D * 0.09
+    for sx in (-1, 1):   # lenses
+        x0 = c + sx * D * 0.035; x1 = c + sx * D * 0.30
+        g.rounded_rectangle([min(x0, x1), ly0, max(x0, x1), ly1], int(D * 0.05), outline=(20, 20, 22, 255), width=lw)
+    g.line([(c - D * 0.035, ly0 + D * 0.04), (c + D * 0.035, ly0 + D * 0.04)], fill=(20, 20, 22, 255), width=lw)
+    g.line([(c - D * 0.30, ly0 + D * 0.02), (c - D * 0.40, ly0 - D * 0.02)], fill=(20, 20, 22, 255), width=lw)
+    g.line([(c + D * 0.30, ly0 + D * 0.02), (c + D * 0.40, ly0 - D * 0.02)], fill=(20, 20, 22, 255), width=lw)
+    ring = int(D * 0.09); g.ellipse([ring / 2, ring / 2, D - ring / 2, D - ring / 2], outline=(226, 30, 36, 255), width=ring)
+    import math as _m; a = _m.radians(45); r_ = D / 2 - ring / 2
+    g.line([(c - r_ * _m.cos(a), c - r_ * _m.sin(a)), (c + r_ * _m.cos(a), c + r_ * _m.sin(a))], fill=(226, 30, 36, 255), width=ring)
+    _SIGN = im.resize((d, d), Image.LANCZOS); return _SIGN
+
+def hook_sign(base, her, t, t0=1.62):
+    """sign slams on beside her head on 'banned', tucked behind her hair; holds to the end of the hook"""
+    u = t - t0 + 0.05
+    if u < 0: return
+    k = min(u / 0.12, 1); sc = 1.35 - 0.35 * k + (0.06 * math.sin(math.pi * min((u - 0.12) / 0.12, 1)) if 0.12 < u < 0.24 else 0)
+    sg = no_glasses_sign(); sz = int(sg.width * sc); sg = sg.resize((sz, sz), Image.LANCZOS); cx, cy = 800, 500
+    sh = Image.new('RGBA', (sz + 60, sz + 60), (0, 0, 0, 0)); sh.paste(Image.new('RGBA', sg.size, (0, 0, 0, 120)), (30, 44), sg.getchannel('A')); sh = sh.filter(ImageFilter.GaussianBlur(12))
+    base.paste(sh, (int(cx - sz / 2 - 30), int(cy - sz / 2 - 30)), sh); base.paste(sg, (int(cx - sz / 2), int(cy - sz / 2)), sg)
+
 AD = None
 def s_ad(t, g):
     global AD
@@ -320,7 +350,6 @@ def s_shrink(t, g):
 SC = [(3.70, 5.33, s_wired), (6.90, 11.63, s_defcon), (23.00, 33.20, s_timeline), (43.70, 50.00, s_light), (55.50, 61.40, s_light), (37.00, 40.00, s_kylie), (117.80, 123.40, s_ad),
       (66.50, 74.90, s_courts), (79.60, 91.80, s_list), (98.20, 106.10, s_nyt), (110.15, 117.80, s_lawsuit), (145.20, 151.40, s_shrink)]
 HEADS = [  # (start, end, t_small, small, t_big, big, red_big)
-    (1.40, 3.70, 3.20, 'meta smart glasses', 1.65, 'banned', True),
     (61.40, 64.00, 61.50, '', 62.05, 'creep', True),
 ]
 BELOW = {61.40: (62.85, 'or farsighted?')}
@@ -360,6 +389,9 @@ def compose(frame_, fi, t):
             if fn in (s_defcon, s_light, s_ad, s_kylie, s_lawsuit): low = darkbg(); low.alpha_composite(fn(t, g).crop((0, 0, W, H - 110)), (0, 110)); im = low; _L.INK = (250, 247, 240)
             ink_caption(im, t, 1560); _L.INK = INK
             return whip(im, t, a, b)
+    if 1.40 <= t < 3.70:       # hook: drawn no-glasses sign beside her head (replaces the word 'banned')
+        her = frame_.convert('RGBA'); her.putalpha(r.cutout(r.load_mask(fi))); base = frame_.convert('RGBA')
+        hook_sign(base, her, t); base.alpha_composite(her); return base
     global HEAD_IT
     if HEAD_IT is None: HEAD_IT = [(h[0], h[1]) + head_items(*h) for h in HEADS]
     for a, b, back, front in HEAD_IT:

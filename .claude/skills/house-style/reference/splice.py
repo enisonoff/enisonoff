@@ -15,9 +15,9 @@ while True:
 enc.stdin.close(); enc.wait(); print('seg frames', fi - f0)
 # low-memory join: encode head and tail separately with the same settings, then concat-demux (no big filter graph)
 enc_args = ['-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-an']
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', base, '-frames:v', str(f0)] + enc_args + ['head.mp4'], check=True)
+if f0: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', base, '-frames:v', str(f0)] + enc_args + ['head.mp4'], check=True)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{f1/30:.4f}', '-i', base] + enc_args + ['tail.mp4'], check=True)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'seg.mp4'] + enc_args + ['seg2.mp4'], check=True)
-open('parts.txt', 'w').write("file 'head.mp4'\nfile 'seg2.mp4'\nfile 'tail.mp4'\n")
+open('parts.txt', 'w').write(("file 'head.mp4'\n" if f0 else '') + "file 'seg2.mp4'\nfile 'tail.mp4'\n")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'parts.txt', '-i', base, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', out], check=True)
 print('wrote', out)
