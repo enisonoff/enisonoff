@@ -133,4 +133,5 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Drawn props should look like the object (3D glasses: cardboard frame with shading, see-through red/cyan lenses, gloss, folded arms, soft shadow), not flat icons.
 - Device "only warning" beats: use a photo where the LED is visible, circle the LED, push in toward it on the punchline.
 - Company ads (Dec 2): use a company's own ad footage where she quotes the company's pitch ("Meta says the glasses help..."), labelled "META'S OWN AD", ending on the ad's own tagline ("The future is for everyone."). Not as illustration for criticism. Cut player overlays, progress bars and the logo end card.
-- Lawsuit numbers: she rejected both the bare dollar figure and a numbered explainer card. Show the source text itself (her screenshot, e.g. the Gemini answer) on dark, with red underlines sweeping under the key phrases on her words.
+- Lawsuit numbers: she rejected both the bare dollar figure and a numbered explainer card. Show the reporting itself: retype the article paragraph (WIRED, not an AI answer) in a dark-mode card in the approved sans, small 'SOURCE: WIRED' note under it, red underlines sweeping under the phrases she says. She likes dark mode for these.
+- Head words carry only the punch: 'creep / or farsighted?', not the whole sentence (her captions already say it).
