@@ -85,7 +85,7 @@ _GGI = None
 def _GG():
     global _GGI
     if _GGI is None:
-        g = Image.open(INS + 'google_glass.png').convert('RGB'); w = 760; _GGI = g.resize((w, int(g.height * w / g.width)), Image.LANCZOS)
+        g = Image.open(INS + 'google_glass_2013.png').convert('RGBA'); w = 820; _GGI = g.resize((w, int(g.height * w / g.width)), Image.LANCZOS)
     return _GGI
 
 def s_timeline(t, g):
@@ -100,11 +100,8 @@ def s_timeline(t, g):
         _put0(im, t, 23.0, yr, _ANTON(170), col, int(x - 120), y - 300)   # slides in from off screen: no fit
     if t < 29.1: put(im, t, 23.0, 'google glass', _DOSIS(80), INK, int(x13 - 120), y + 50)
     kg = ease(t, 23.65, 0.16)
-    if t < 29.1 and kg > 0:     # her product shot of Google Glass, right under the label (replaces 'a camera on your face')
-        gg = _GG()
-        a_ = np.asarray(gg).astype(np.float32) / 255; base = np.asarray(im.crop((int(x13 - 120), y + 150 + int(24 * (1 - kg)), int(x13 - 120) + gg.width, y + 150 + int(24 * (1 - kg)) + gg.height)).convert('RGB')).astype(np.float32) / 255
-        mult = Image.fromarray((np.clip(base * a_, 0, 1) * 255).astype(np.uint8)).convert('RGBA')   # multiply: the white studio background disappears into the paper
-        im.alpha_composite(mult, (int(x13 - 120), y + 150 + int(24 * (1 - kg))))
+    if t < 29.1 and kg > 0:     # drawn 2013 Explorer Edition Glass (draw_glass.py), right under the label
+        im.alpha_composite(_GG(), (int(x13 - 150), y + 110 + int(24 * (1 - kg))))
     PILE = [(29.6, 'pile/3.webp', 330, 650, -7), (31.4, 'pile/1.jpg', 740, 700, 6), (32.6, 'pile/2.jpg', 520, 1060, -3)]
     if t >= 29.4:      # show, don't tell: celebrity photos in the glasses pile up (no name labels, her note)
         for t0, fn, cx, cy, rot in PILE:
