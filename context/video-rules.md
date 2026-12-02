@@ -129,3 +129,6 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - APPROVED font set (Dec 2, smart-glasses storyboard v6; she loves it, use it by default on cutaways): Anton lowercase for big words and numbers; Inter Tight 600 for small lines (ink on paper, warm white on dark/footage); Inter Tight 700 in red for the one emphasis line; Inter Tight 700 caps for small red kickers ("WIRED · NOV 29"). No serif italic, no Dosis, no stroke. Code: .claude/skills/house-style/reference/glasses_fonts_v6.py (font block at the top, with glasses_head.py).
 - Screen recordings of posts (Dec 2): cut out every replay / "Suggested videos" end screen and the fade into it. Use only clean play-through frames; if the middle goes dark, jump to the next clear moment.
 - Spoken comparisons get the object: "like you're returning 3D glasses" → red/cyan paper 3D glasses snap in on the words.
+- Photo piles (Dec 2): no name labels on the photos; the pictures carry it.
+- Drawn props should look like the object (3D glasses: cardboard frame with shading, see-through red/cyan lenses, gloss, folded arms, soft shadow), not flat icons.
+- Device "only warning" beats: use a photo where the LED is visible, circle the LED, push in toward it on the punchline.
