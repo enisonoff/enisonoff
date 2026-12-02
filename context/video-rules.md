@@ -139,3 +139,7 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Small fixes after a final render: re-render only the changed seconds and splice (house-style/reference/splice.py pattern: seek with -ss before -i, never trim after fps).
 - Product shots on paper (Dec 2): her studio photo on white goes under its label, multiplied into the paper so the white background disappears (Google Glass under 'google glass').
 - Hook sign (Dec 2): a drawn no-glasses warning sign (white disc, black frames, red ring + slash) slams on beside her head on 'banned', tucked behind her hair, no label. Product photos she sends stay photos; only draw what she asks to be drawn.
+
+## Standing rules from the smart-glasses video (Dec 2)
+- **Clean screenshot edges:** crop every headline screenshot tight. No thin strip of white (or any other color) along an edge, like the sliver under the NYT headline card. Before a render, zoom into each card's four edges and re-crop if anything shows.
+- **Never repeat a graphic or animation** in the same video, even with a different line under it. (The LED photo + zoom ran twice: "small light" at 0:44 and "not enough warning" at 0:56.) Each beat gets its own visual; if a later line calls back to an earlier one, stay on her face or use something new.
