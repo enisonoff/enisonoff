@@ -225,3 +225,15 @@ She called it polished. Why it reads expensive:
 - **Rhythm:** a new shot or word every beat; B-roll is the place itself, plus real screens (a phone in hands showing the app), a website hero, a logo flash (Founders Inc), and an establishing shot (San Francisco).
 - **Look:** warm, filmic, handheld; restraint makes it feel premium.
 - **For Elena:** needs footage without burned-in captions, since the word-by-word type is the caption. Show sources on a real phone in hand. Add quick logo and establishing flashes (~1 s). Cut faster in the hook.
+
+## @socialwithinitial: "how to save money" hook ladder (reel DfRyVCsu3Eu, Dec 2)
+- Format: one topic, the same hook rewritten five times in 18 s. A label above her head names each technique, and a "view count" chip climbs with it: basic 100 → added timeframe 1,200 → condensed expert insight 20K → relatability framing 123K → storytelling 1.2M. The counts are made up to show the idea, not measured.
+- The five moves:
+  1. Basic: names the topic ("how to save money").
+  2. Timeframe: adds a number and a deadline ("in 30 days").
+  3. Condensed expertise: years of knowledge in one sitting ("five years of saving condensed into 30 days").
+  4. Relatability: names the viewer's failure first ("most people make a budget and still run out before payday"), then the promise.
+  5. Storytelling: a question with a person in it and a specific result ("is it possible if you're terrible with money? here's how I saved £10k on one income").
+- Caption sells it as psychology: curiosity gap, pattern interrupt, loss aversion, self-relevance.
+- For Elena: write each hook as a ladder and pick from the top two rungs. Her news hooks already do rung 3 well (authority: "the world's biggest hacker conference banned..."); the gain is in rungs 4-5: put the viewer in the scene, or open on one specific moment with a person in it.
+- Video type to try: "same news, 5 hooks" as a meta reel about how she writes headlines.
