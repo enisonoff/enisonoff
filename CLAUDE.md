@@ -12,6 +12,7 @@ Claude helps with research and scripts, video edits, carousels, and breakdowns o
 | `.claude/skills/house-style/` | **Her default reel look** (outage video v6): grade, Anton behind her head, headline clippings, B&W stills, split screens, phrase captions. Renderer + beat vocabulary |
 | `.claude/skills/talking-head-reels/` | Her talking-head reel pipeline (EDL-driven renderer, kinetic type, B-roll, split screens). macOS parts need swaps here |
 | `.claude/skills/bloomberg-style/` | Her favorite look (Bloomberg Business timeline reel): spec + `neon.py` building blocks |
+| `.claude/skills/ten-out-of-ten-edit/` | Raw take → finished reel in 8 steps: setup check, Adobe Podcast audio, optional Higgsfield Relight, cut, edit as code (HyperFrames/Remotion), MY-STYLE.md builder, real SFX, ElevenLabs music, fresh-reviewer loop, trial-reel variations. Installed Dec 3; never installs or spends without her yes |
 
 ## How we work
 1. Plan, then storyboard, then render. Wait for her OK at each step.
