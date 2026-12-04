@@ -143,3 +143,9 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 ## Standing rules from the smart-glasses video (Dec 2)
 - **Clean screenshot edges:** crop every headline screenshot tight. No thin strip of white (or any other color) along an edge, like the sliver under the NYT headline card. Before a render, zoom into each card's four edges and re-crop if anything shows.
 - **Never repeat a graphic or animation** in the same video, even with a different line under it. (The LED photo + zoom ran twice: "small light" at 0:44 and "not enough warning" at 0:56.) Each beat gets its own visual; if a later line calls back to an earlier one, stay on her face or use something new.
+
+## Encryption / "is it so over" video (Dec 4)
+- Accent color for this one is BLUE (64,140,255) instead of red; fonts stay the approved set (Anton big, Inter Tight small), dark dotted cutaways.
+- Every graphic and animation snaps on with her voice (starts ~1.5 frames before the word). Check each beat's timestamp against the transcript.
+- Real footage wherever it exists. When I don't have it, list exactly what to get (what, where from) and she sources it; placeholders only in storyboards.
+- Her head sat high in this take, so the hook word went on her chest in front (house-style framing note) instead of behind her head.
