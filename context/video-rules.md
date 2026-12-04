@@ -149,3 +149,10 @@ Try the CapCut-style trio: Gloock caps + Great Vibes script + DM Mono small line
 - Every graphic and animation snaps on with her voice (starts ~1.5 frames before the word). Check each beat's timestamp against the transcript.
 - Real footage wherever it exists. When I don't have it, list exactly what to get (what, where from) and she sources it; placeholders only in storyboards.
 - Her head sat high in this take, so the hook word went on her chest in front (house-style framing note) instead of behind her head.
+- Dec 4 notes on the encryption storyboard ("graphics feel unimpressive"):
+  - No plain text tables or quote boxes. Show the thing: a phone that fills with her examples then scrambles; recognisable fake screens (bank login, update sheet, BTC send) stamped FAKE.
+  - Abstract beats ("is it a threat or not?", "a few rooms know") get a pop-culture reaction or movie clip she sources (Costanza confused, Monsters, Inc. door).
+  - Stocks: a chaotic chart, lines crashing/rocketing with names around them, screen shake on each hit, everything on her words. It doesn't need to be the literal chart.
+  - Quotes from a person: show their actual post and zoom into the words.
+  - Product photos get a push-in (full-bleed when the photo is portrait and sharp enough).
+  - Logos sit straight on a light background, no white chips; captions on light scenes go dark.
