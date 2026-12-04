@@ -1,1 +1,10 @@
 __pycache__/
+
+# real-sfx bundled sound pack (uisfx, CC0) is installed, not committed: cd .claude/skills/real-sfx/vendor && npm install
+.claude/skills/real-sfx/vendor/node_modules/
+.claude/skills/real-sfx/library_index.json
+# Local secrets written by `elevenlabs onboard`
+/.env
+
+# ElevenLabs key lives here; never commit
+.env
